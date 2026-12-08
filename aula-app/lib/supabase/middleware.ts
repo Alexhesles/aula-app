@@ -32,7 +32,7 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // Rutas públicas que no requieren sesión.
-  const publicPaths = ["/", "/login", "/registro", "/recuperar", "/verificar", "/privacidad", "/terminos", "/auth"];
+  const publicPaths = ["/", "/login", "/registro", "/recuperar", "/verificar", "/privacidad", "/terminos", "/para-escuelas", "/auth"];
   const isPublic = publicPaths.some(
     (p) => request.nextUrl.pathname === p || request.nextUrl.pathname.startsWith(p + "/")
   );
